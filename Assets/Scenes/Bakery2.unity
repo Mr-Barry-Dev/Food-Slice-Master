@@ -4757,12 +4757,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0f090ce3c93c314ba9acc480aec9112, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minSpeed: 150
-  maxSpeed: 400
-  stopChance: 0.4
-  stopDuration: 0.5
-  minChangeTime: 0.5
-  maxChangeTime: 2
+  normalSpeed: 200
+  hardSpeed: 380
+  currentRotation: '-'
 --- !u!4 &783767901
 Transform:
   m_ObjectHideFlags: 0
@@ -10962,7 +10959,7 @@ MonoBehaviour:
   knifeStartOffset: 1.5
   knifeReadyMoveSpeed: 8
   oneKnifeAtATime: 1
-  knifeFireClip: {fileID: 8300000, guid: b75a5edf3657d5248adef0068a10f4e9, type: 3}
+  knifeFireClip: {fileID: 8300000, guid: ef292c30912ac094d96d07a8909f1ac0, type: 3}
   knifeFireVolume: 0.15
   audioSource: {fileID: 2003357467}
   circleSettings:

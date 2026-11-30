@@ -10934,7 +10934,7 @@ MonoBehaviour:
   knifeStartOffset: 1.5
   knifeReadyMoveSpeed: 8
   oneKnifeAtATime: 1
-  knifeFireClip: {fileID: 8300000, guid: b75a5edf3657d5248adef0068a10f4e9, type: 3}
+  knifeFireClip: {fileID: 8300000, guid: ef292c30912ac094d96d07a8909f1ac0, type: 3}
   knifeFireVolume: 0.15
   audioSource: {fileID: 2003357467}
   circleSettings:

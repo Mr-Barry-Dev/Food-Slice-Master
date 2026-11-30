@@ -144,8 +144,11 @@
 
 //     [Header("===== KNIFE =====")]
 
-//     [Tooltip("Knife prefab.")]
+//     [Tooltip("Knife prefab. (Fallback: Knife Selector na ho ya equipped prefab na mile to ye use hoga.)")]
 //     public GameObject knifePrefab;
+
+//     [Tooltip("Knife Library asset (Create -> Knife -> Knife Library). Shop me jo knife equip hai wahi spawn hogi. Khali chhodo to upar wala Knife Prefab use hoga.")]
+//     public KnifeLibrary knifeLibrary;
 
 //     [Tooltip("Point where knife becomes ready.")]
 //     public Transform knifeSpawnPoint;
@@ -477,7 +480,19 @@
 
 //     private void CreateReadyKnife()
 //     {
-//         if (knifePrefab == null)
+//         // Shop me jo knife equip hai uska prefab, na mile to default knifePrefab
+//         GameObject prefabToUse = knifePrefab;
+
+//         if (knifeLibrary != null)
+//         {
+//             GameObject equipped = knifeLibrary.EquippedPrefab;
+
+//             if (equipped != null)
+//                 prefabToUse = equipped;
+//         }
+
+
+//         if (prefabToUse == null)
 //         {
 //             Debug.LogWarning(
 //                 "OtherGameManager2: Knife Prefab is NOT assigned."
@@ -519,7 +534,7 @@
 
 //         currentKnife =
 //             Instantiate(
-//                 knifePrefab,
+//                 prefabToUse,
 //                 knifeSpawnPoint.position,
 //                 knifeSpawnPoint.rotation
 //             );
@@ -3672,6 +3687,27 @@ public class OtherGameManager2 : MonoBehaviour
 
         if (shapeRotation != null)
         {
+            // Is stage ka rotation decide karo (level + stage se fixed,
+            // retry / game over par same stage me same rotation)
+            string rotationGameId =
+                gameManager != null
+                    ? gameManager.gameId
+                    : "";
+
+            int rotationStage =
+                testMode ? 0 : currentPhase;
+
+            bool isLastStage =
+                !testMode &&
+                currentPhase == phaseOrder.Length - 1;
+
+            shapeRotation.SetStage(
+                rotationGameId,
+                currentLevelNumber,
+                rotationStage,
+                isLastStage
+            );
+
             shapeRotation.SetTarget(
                 fruitSpawnPoint
             );
